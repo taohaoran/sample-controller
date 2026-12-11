@@ -23,4 +23,13 @@ import (
 	"syscall"
 )
 
+// 【学习注释】首行 `//go:build !windows` 是构建标签：`!` 表示"非"，即除 Windows
+// 之外的所有平台（Linux/macOS 等）编译本文件，Windows 平台则编译 signal_windows.go。
+// 两个文件声明了同名变量 shutdownSignals，但永远不会同时参与编译——
+// Go 用这种机制实现"按平台拆分实现"，类比 Java：同一接口在不同 OS 下
+// 用 Maven profile 挂不同的实现 jar。
+//
+// []os.Signal{...} 是切片（slice）字面量，近似 List<Signal>；
+// os.Interrupt 对应 Ctrl+C（SIGINT），syscall.SIGTERM 对应 kill 命令
+// 默认发送的标准终止信号。
 var shutdownSignals = []os.Signal{os.Interrupt, syscall.SIGTERM}
